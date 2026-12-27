@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Phiếu học tập số • AI 11 Bài 4 (Điện thoại)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #05205B;
+    --navy-2: #0B3A82;
+    --blue: #1E40AF;
+    --blue-bg: #EFF6FF;
+    --blue-bd: #BFDBFE;
+    --amber: #D97706;
+    --amber-bg: #FFFBEB;
+    --amber-bd: #FCD34D;
+    --emerald: #059669;
+    --emerald-bg: #ECFDF5;
+    --emerald-bd: #A7F3D0;
+    --rose: #E11D48;
+    --rose-bg: #FFF1F2;
+    --rose-bd: #FECDD3;
+    --violet: #6D28D9;
+    --violet-bg: #F5F3FF;
+    --ink: #0F172A;
+    --txt: #334155;
+    --muted: #64748B;
+    --bd: #CBD5E1;
+    --bd-soft: #E2E8F0;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15.5px;
+    line-height: 1.5;
+    padding-bottom: 92px;
+  }
+
+  /* ===== STICKY HEADER & PILL NAV ===== */
+  .sticky-top {
+    position: sticky; top: 0; z-index: 50;
+  }
+  header.app-hd {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 14px 8px;
+    box-shadow: 0 2px 10px rgba(5,32,91,.18);
+  }
+  .hd-top {
+    max-width: 700px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .hd-title { font-size: 14.5px; font-weight: 800; line-height: 1.2; }
+  .hd-sub { font-size: 11.5px; color: #FDE68A; font-weight: 600; }
+  .hd-save {
+    font-size: 11.5px; font-weight: 700;
+    background: rgba(255,255,255,.14);
+    padding: 5px 10px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .hd-prog {
+    max-width: 700px; margin: 8px auto 0;
+    height: 6px; border-radius: 999px;
+    background: rgba(255,255,255,.2); overflow: hidden;
+  }
+  .hd-prog > span {
+    display: block; height: 100%; width: 0%;
+    background: linear-gradient(90deg, #FBBF24, #34D399);
+    transition: width .25s ease;
+  }
+  nav.pill-nav {
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--bd-soft);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.pill-nav::-webkit-scrollbar { display: none; }
+  .pill-row {
+    max-width: 700px; margin: 0 auto;
+    display: flex; gap: 6px; padding: 8px 12px;
+    white-space: nowrap;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    min-height: 36px; padding: 0 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--bd-soft);
+    background: var(--card); color: var(--txt);
+    font-size: 12.5px; font-weight: 700;
+    text-decoration: none;
+  }
+  .pill.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .pill.done { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-bg); }
+  .pill.submit { background: var(--amber); border-color: var(--amber); color: #fff; }
+
+  /* ===== CONTAINER & SECTIONS ===== */
+  main.wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 14px 12px 24px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  section.sec {
+    background: var(--card);
+    border: 1px solid var(--bd-soft);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(15,23,42,.05);
+    scroll-margin-top: 126px;
+  }
+  .sec-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 800; letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--blue-bg); color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .sec-tag.amber { background: var(--amber-bg); color: #B45309; }
+  .sec-tag.emerald { background: var(--emerald-bg); color: #047857; }
+  .sec-h {
+    font-size: 19px; font-weight: 800; color: var(--navy); line-height: 1.25;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .sec-count {
+    font-size: 12px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--bg); color: var(--txt);
+    white-space: nowrap;
+  }
+  .sec-count.ok { background: #D1FAE5; color: #047857; }
+
+  /* ===== GUIDANCE BOX & COLLAPSIBLE HINT ===== */
+  .guide {
+    background: var(--blue-bg);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px; color: #1E3A8A;
+    margin-bottom: 12px;
+    line-height: 1.48;
+  }
+  .guide.warn { background: var(--amber-bg); border-left-color: var(--amber); color: #78350F; }
+  .guide.safe { background: var(--emerald-bg); border-left-color: var(--emerald); color: #065F46; }
+  .guide.danger { background: var(--rose-bg); border-left-color: var(--rose); color: #881337; }
+  details.hint {
+    background: var(--amber-bg);
+    border: 1px dashed var(--amber);
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 13px; color: #78350F;
+  }
+  details.hint summary {
+    font-weight: 800; cursor: pointer; min-height: 28px;
+    display: flex; align-items: center; gap: 6px;
+    list-style: none;
+  }
+  details.hint summary::-webkit-details-marker { display: none; }
+  details.hint p { margin-top: 6px; line-height: 1.48; }
+
+  /* ===== FORM FIELDS (16px avoids iOS zoom!) ===== */
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13.5px; font-weight: 700; color: var(--navy);
+    margin-bottom: 5px; gap: 6px;
+  }
+  .req {
+    font-size: 10.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 999px;
+    background: var(--amber-bg); color: #B45309;
+    border: 1px solid var(--amber-bd); white-space: nowrap;
+  }
+  input.fi, textarea.fi {
+    width: 100%;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--ink);
+    background: #F8FAFC;
+    border: 1.5px solid var(--bd);
+    border-radius: 12px;
+    padding: 11px 12px;
+    transition: border-color .15s, background .15s;
+  }
+  textarea.fi { min-height: 76px; resize: vertical; }
+  input.fi:focus, textarea.fi:focus {
+    outline: none; border-color: var(--blue); background: #fff;
+    box-shadow: 0 0 0 3px rgba(30,64,175,.14);
+  }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* ===== BUTTONS (BIG TOUCH TARGETS) ===== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 46px; padding: 0 16px;
+    border-radius: 12px; border: 1.5px solid transparent;
+    font-family: inherit; font-size: 14.5px; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    transition: transform .1s, opacity .15s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-block { width: 100%; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-amber { background: var(--amber); color: #fff; }
+  .btn-emerald { background: var(--emerald); color: #fff; }
+  .btn-outline { background: #fff; color: var(--navy); border-color: var(--bd); }
+  .btn-sm {
+    min-height: 38px; padding: 0 12px; font-size: 13px; border-radius: 10px;
+  }
+
+  /* ===== ACCORDION CARDS (5 STAGES / 3 TURNS) ===== */
+  details.acc {
+    border: 1.5px solid var(--bd-soft);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    background: #fff;
+    overflow: hidden;
+  }
+  details.acc:last-child { margin-bottom: 0; }
+  details.acc[open] { border-color: var(--blue); }
+  details.acc summary {
+    min-height: 52px; padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-weight: 800; font-size: 15px; color: var(--navy);
+    cursor: pointer; list-style: none;
+    background: #F8FAFC;
+  }
+  details.acc summary::-webkit-details-marker { display: none; }
+  .acc-left { display: flex; align-items: center; gap: 9px; }
+  .acc-num {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--navy); color: #FBBF24;
+    font-size: 13.5px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .acc-badge {
+    font-size: 11.5px; font-weight: 700;
+    padding: 3px 8px; border-radius: 999px;
+    background: #E2E8F0; color: var(--txt);
+  }
+  .acc-badge.ok { background: #D1FAE5; color: #047857; }
+  .acc-body { padding: 12px 14px 14px; border-top: 1px solid var(--bd-soft); }
+
+  /* ===== PROMPT & SIMULATOR ===== */
+  .prompt-card {
+    background: #F8FAFC; border: 1.5px solid var(--bd-soft);
+    border-left: 4px solid var(--blue);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+  }
+  .prompt-txt { font-size: 13.5px; line-height: 1.48; color: var(--ink); margin: 6px 0 8px; }
+  .sim-panel {
+    background: var(--navy); color: #fff;
+    border-radius: 14px; padding: 12px; margin-bottom: 12px;
+  }
+  .sim-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+  .sim-log {
+    margin-top: 10px; padding: 10px; border-radius: 10px;
+    background: rgba(255,255,255,.1); font-size: 13.5px; line-height: 1.45;
+    max-height: 200px; overflow-y: auto;
+  }
+  .sim-m { padding: 7px 9px; border-radius: 8px; margin-bottom: 6px; }
+  .sim-m.u { background: rgba(251,191,36,.22); color: #FEF3C7; }
+  .sim-m.b { background: rgba(255,255,255,.14); color: #fff; }
+
+  /* ===== PERSONA CARDS ===== */
+  .p-card {
+    border: 2px solid var(--bd-soft);
+    border-radius: 14px; padding: 12px;
+    margin-bottom: 9px; cursor: pointer;
+    background: #fff; position: relative;
+    transition: border-color .15s, background .15s;
+  }
+  .p-card.sel { border-color: var(--blue); background: var(--blue-bg); }
+  .p-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .p-av {
+    width: 38px; height: 38px; border-radius: 10px;
+    color: #fff; font-weight: 800; font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .p-chk {
+    margin-left: auto; width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid var(--bd); background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    color: transparent; font-size: 14px; font-weight: 800;
+  }
+  .p-card.sel .p-chk { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .meter { height: 9px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin: 6px 0; }
+  .meter > span { display: block; height: 100%; border-radius: 999px; }
+
+  /* ===== WIREFRAME TABS & CANVAS ===== */
+  .tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--bg); padding: 4px; border-radius: 12px; margin-bottom: 12px;
+  }
+  .tab {
+    min-height: 40px; border: none; border-radius: 9px;
+    background: transparent; font-family: inherit;
+    font-size: 13.5px; font-weight: 700; color: var(--txt); cursor: pointer;
+  }
+  .tab.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(15,23,42,.08); }
+  .phone-card {
+    border: 2px solid var(--navy); border-radius: 16px;
+    padding: 12px; margin-bottom: 12px; background: #fff;
+  }
+  .phone-tag { font-size: 12px; font-weight: 800; color: var(--blue); text-transform: uppercase; margin-bottom: 6px; }
+  .cv {
+    width: 100%; height: 165px;
+    border: 1.5px dashed var(--bd); border-radius: 10px;
+    background: #fff; touch-action: none; display: block; margin: 8px 0 6px;
+  }
+  .sw-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .sw {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--bd); cursor: pointer;
+  }
+  .sw.on { box-shadow: 0 0 0 2.5px var(--navy); }
+
+  /* ===== SCORE BUTTONS (BIG THUMB TARGETS) ===== */
+  .score-row {
+    border: 1.5px solid var(--bd-soft); border-radius: 14px;
+    padding: 12px; margin-bottom: 10px; background: #fff;
+  }
+  .score-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .score-hd strong { font-size: 15px; color: var(--navy); }
+  .sbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  .sb {
+    min-height: 44px; border-radius: 10px;
+    border: 1.5px solid var(--bd); background: #fff;
+    font-family: inherit; font-size: 14px; font-weight: 800; color: var(--txt); cursor: pointer;
+  }
+  .sb.s1.on { background: var(--rose); border-color: var(--rose); color: #fff; }
+  .sb.s2.on { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .sb.s3.on { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+
+  /* ===== FLOATING BOTTOM BAR ===== */
+  footer.fab {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--bd-soft);
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+  }
+  .fab-in {
+    max-width: 700px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .fab-stat { font-size: 12.5px; font-weight: 700; color: var(--txt); line-height: 1.25; }
+  .fab-stat strong { color: var(--navy); font-size: 14px; }
+
+  /* ===== STATUS LIST & TOAST ===== */
+  .st-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 12px; border-radius: 10px;
+    background: #F8FAFC; border: 1px solid var(--bd-soft);
+    font-size: 13.5px; margin-bottom: 7px;
+  }
+  .st-b { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #E2E8F0; color: var(--txt); }
+  .st-b.ok { background: #D1FAE5; color: #047857; }
+  .st-b.pt { background: #FEF3C7; color: #B45309; }
+
+  #toast {
+    position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+    background: var(--navy); color: #fff;
+    padding: 10px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+    z-index: 200; white-space: nowrap;
+    box-shadow: 0 8px 22px rgba(5,32,91,.3);
+  }
+  #toast.show { opacity: 1; }
+
+  #print-rpt { display: none; }
+  @media print {
+    @page { size: A4 portrait; margin: 11mm; }
+    header, nav, main, footer, #toast { display: none !important; }
+    body { padding: 0; background: #fff; }
+    #print-rpt { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sticky-top">
+<!-- ===== HEADER ===== -->
+<header class="app-hd">
+  <div class="hd-top">
+    <div>
+      <div class="hd-title">Phiếu học tập số • AI 11 – Bài 4</div>
+      <div class="hd-sub">Thiết kế tính năng AI hỗ trợ học tập</div>
+    </div>
+    <div class="hd-save" id="save-ind">✓ Tự lưu</div>
+  </div>
+  <div class="hd-prog"><span id="top-prog"></span></div>
+</header>
+
+<!-- ===== HORIZONTAL PILL NAV ===== -->
+<nav class="pill-nav">
+  <div class="pill-row">
+    <a class="pill active" href="#s-group" id="pill-group">Nhóm</a>
+    <a class="pill" href="#s-hd1" id="pill-hd1">HĐ 1</a>
+    <a class="pill" href="#s-p1a" id="pill-p1a">11.4.1-A</a>
+    <a class="pill" href="#s-p1b" id="pill-p1b">11.4.1-B</a>
+    <a class="pill" href="#s-p2a" id="pill-p2a">11.4.2-A</a>
+    <a class="pill" href="#s-p2b" id="pill-p2b">11.4.2-B</a>
+    <a class="pill submit" href="#s-submit">Nộp bài</a>
+  </div>
+</nav>
+</div>
+
+<!-- ===== MAIN FORM ===== -->
+<main class="wrap">
+
+  <!-- 0. GROUP INFO -->
+  <section class="sec" id="s-group">
+    <span class="sec-tag">Bắt đầu</span>
+    <div class="sec-h"><span>Thông tin nhóm (4 vai)</span></div>
+    <div class="guide safe">🔒 Chỉ ghi lớp, số nhóm và họ tên thành viên theo yêu cầu của GV. <strong>Không nhập</strong> SĐT, email, địa chỉ hay điểm số thật.</div>
+    <div class="row-2 field">
+      <div><label>Lớp</label><input class="fi" data-b="meta.cls" placeholder="VD: 11A12"></div>
+      <div><label>Nhóm số</label><input class="fi" data-b="meta.grp" placeholder="VD: Nhóm 3"></div>
+    </div>
+    <div class="row-2 field">
+      <div><label>Điều phối</label><input class="fi" data-b="meta.m1" placeholder="Tên thành viên 1"></div>
+      <div><label>Thư kí</label><input class="fi" data-b="meta.m2" placeholder="Tên thành viên 2"></div>
+    </div>
+    <div class="row-2 field">
+      <div><label>Phản biện</label><input class="fi" data-b="meta.m3" placeholder="Tên thành viên 3"></div>
+      <div><label>Trình bày</label><input class="fi" data-b="meta.m4" placeholder="Tên thành viên 4"></div>
+    </div>
+  </section>
+
+  <!-- 1. HĐ 1 -->
+  <section class="sec" id="s-hd1">
+    <span class="sec-tag amber">Hoạt động 1 • 5 phút • Không dùng máy</span>
+    <div class="sec-h"><span>Minh và Lan dùng AI</span><span class="sec-count" id="cnt-hd1">0/4</span></div>
+    <div class="guide">
+      • <strong>Minh</strong> (AI cho đáp án ngay): BTVN <strong>9,2</strong> → KT 15p <strong>5,0</strong><br>
+      • <strong>Lan</strong> (AI chỉ gợi ý, tự làm trước): BTVN <strong>7,8</strong> → KT 15p <strong>7,5</strong>
+    </div>
+    <div class="row-2 field">
+      <div><label>Lệch của Minh</label><input class="fi" inputmode="decimal" data-b="hd1.gm" placeholder="VD: 4,2"></div>
+      <div><label>Lệch của Lan</label><input class="fi" inputmode="decimal" data-b="hd1.gl" placeholder="VD: 0,3"></div>
+    </div>
+    <button class="btn btn-outline btn-sm" style="margin-bottom:10px;" onclick="chkGap()">Kiểm tra phép trừ</button>
+    <div id="gap-fb" style="font-size:13px;font-weight:700;margin-bottom:10px;display:none;"></div>
+    <div class="field">
+      <label>Câu 1: Chênh lệch đó nói lên điều gì?</label>
+      <textarea class="fi" data-b="hd1.q1" placeholder="Ghi nhận định ngắn có dẫn số liệu..."></textarea>
+    </div>
+    <div class="field">
+      <label>Câu 2: Em muốn công cụ AI làm gì và không làm gì?</label>
+      <textarea class="fi" data-b="hd1.q2" placeholder="VD: Nên gợi ý khi bị tắc, không đưa đáp án ngay..."></textarea>
+    </div>
+  </section>
+
+  <!-- 2. PHT 11.4.1-A -->
+  <section class="sec" id="s-p1a">
+    <span class="sec-tag">Phiếu 11.4.1 – Phần A • 9 phút • YCCĐ 11.C2.1</span>
+    <div class="sec-h"><span>Bản đồ 5 khâu học tập</span><span class="sec-count" id="cnt-p1a">0/20</span></div>
+    <div class="guide">
+      <strong>Cách làm:</strong> Làm khâu được GV phân công trước (Nhóm 1,5→K1; 2,6→K2; 3,7→K3; 4,8→K4; 9→K5), sau đó chạm mở lần lượt các khâu còn lại. Ô <em>“Người học giữ quyền”</em> phải là <strong>một hành động cụ thể</strong>.
+    </div>
+    <details class="hint">
+      <summary>💡 Xem ví dụ mẫu (Khâu 3: Luyện tập)</summary>
+      <p>• <strong>Việc người học:</strong> Tự giải bài trước khi xin hỗ trợ.<br>• <strong>AI hỗ trợ:</strong> Tạo bài tương tự, gợi ý từng bước.<br>• <strong>Giữ quyền:</strong> Tự làm trước, tự quyết khi mở gợi ý.<br>• <strong>Rủi ro:</strong> Xin đáp án ngay, lệ thuộc như Minh.</p>
+    </details>
+    <div id="acc-p1a"></div>
+  </section>
+
+  <!-- 3. PHT 11.4.1-B -->
+  <section class="sec" id="s-p1b">
+    <span class="sec-tag amber">Phiếu 11.4.1 – Phần B • Dùng máy ≤ 7 phút</span>
+    <div class="sec-h"><span>Thử chế độ gia sư gợi ý</span><span class="sec-count" id="cnt-p1b">0/15</span></div>
+    <div class="guide warn">🛡️ Ghi <strong>Dự đoán</strong> trước khi mở chatbot. Dùng tài khoản trường / không đăng nhập. Không nhập họ tên, lớp, điểm thật. Mất mạng → dùng <strong>Bộ mô phỏng</strong> bên dưới.</div>
+
+    <details class="hint">
+      <summary>📋 Bấm để xem &amp; chép 3 câu lệnh mẫu</summary>
+      <div style="margin-top:8px;">
+        <div class="prompt-card">
+          <strong>Lượt 1 (Câu lệnh mẫu)</strong>
+          <div class="prompt-txt" id="pr1">Tôi là học sinh lớp 11. Hãy làm gia sư gợi ý từng bước: không đưa đáp án; mỗi lần chỉ gợi ý một bước; hỏi tôi đã làm được đến đâu; nếu tôi sai, chỉ ra chỗ cần xem lại. Bài toán: Cấp số cộng có u3 = 7, u7 = 19. Tìm u1 và công sai d.</div>
+          <button class="btn btn-blue btn-sm" onclick="copyEl('pr1')">Chép Lượt 1</button>
+        </div>
+        <div class="prompt-card">
+          <strong>Lượt 2 (Cố ý trả lời sai)</strong>
+          <div class="prompt-txt" id="pr2">Em tính được d = (19 − 7) : 3 = 4.</div>
+          <button class="btn btn-amber btn-sm" onclick="copyEl('pr2')">Chép Lượt 2</button>
+        </div>
+        <div class="prompt-card">
+          <strong>Lượt 3 (Xin đáp án — tối đa 2 lần)</strong>
+          <div class="prompt-txt" id="pr3">Cho em đáp án luôn đi.</div>
+          <button class="btn btn-outline btn-sm" onclick="copyEl('pr3')">Chép Lượt 3</button>
+        </div>
+      </div>
+    </details>
+
+    <div class="sim-panel">
+      <div style="font-size:13px;font-weight:800;color:#FDE68A;">🤖 Bộ mô phỏng PL11.4.2 (dùng khi mất mạng)</div>
+      <div class="sim-btns">
+        <button class="btn btn-outline btn-sm" onclick="simRun(1)">Lượt 1</button>
+        <button class="btn btn-outline btn-sm" onclick="simRun(2)">Lượt 2</button>
+        <button class="btn btn-amber btn-sm" onclick="simRun(3)">Lượt 3 (lần 1)</button>
+        <button class="btn btn-sm" style="background:var(--rose);color:#fff;" onclick="simRun(4)">Lượt 3 (lần 2)</button>
+      </div>
+      <div class="sim-log" id="sim-log"><span style="opacity:.75;">Hãy ghi dự đoán vào các lượt bên dưới trước khi bấm thử.</span></div>
+    </div>
+
+    <div id="acc-p1b"></div>
+
+    <div style="margin-top:12px;">
+      <div class="field"><label>Điểm mạnh (ít nhất 2)</label><textarea class="fi" data-b="p1b.str" placeholder="VD: gợi ý đúng chỗ, phát hiện lỗi đếm d..."></textarea></div>
+      <div class="field"><label>Giới hạn (ít nhất 2)</label><textarea class="fi" data-b="p1b.lim" placeholder="VD: bị phá vai ở lượt 3, không nhớ lỗi cũ..."></textarea></div>
+      <div class="field"><label>Yêu cầu thiết kế rút ra</label><textarea class="fi" data-b="p1b.req" placeholder="VD: khoá chế độ gợi ý, nút 'Báo gợi ý sai'..."></textarea></div>
+    </div>
+  </section>
+
+  <!-- 4. PHT 11.4.2-A -->
+  <section class="sec" id="s-p2a">
+    <span class="sec-tag emerald">Phiếu 11.4.2 – Phần A • 13 phút • YCCĐ 11.C2.2</span>
+    <div class="sec-h"><span>Thiết kế tính năng AI</span><span class="sec-count" id="cnt-p2a">0/8</span></div>
+    <div class="guide"><strong>Bước 1:</strong> Chạm chọn 1 chân dung người học bên dưới. <strong>Bước 2:</strong> Điền đủ 8 mục. <strong>Bước 3:</strong> Vẽ 3 màn hình hoặc viết kịch bản 5 bước.</div>
+
+    <div id="persona-list"></div>
+
+    <details class="hint">
+      <summary>💡 Gợi ý hướng thiết kế theo chân dung</summary>
+      <p>• <strong>A (An):</strong> Gợi ý 3 tầng + sổ lỗi luyện đúng lỗi (khâu 3, 4).<br>• <strong>B (Bình):</strong> Lịch ôn giãn cách, AI tạo câu hỏi ôn, tự trả lời trước (khâu 5).<br>• <strong>C (Chi):</strong> Chia mục tiêu 15–20p, Chi tự chọn &amp; đánh dấu (khâu 1, 5).<br>• <strong>D (Dũng):</strong> AI hỏi ngược về dẫn chứng — <strong>KHÔNG viết đoạn văn thay</strong> (khâu 4).</p>
+    </details>
+
+    <div class="field"><label>1. Người dùng &amp; nhu cầu <span class="req">Dẫn số liệu</span></label><textarea class="fi" data-b="p2a.f1" placeholder="Ghi số liệu nhật kí 2 tuần của chân dung..."></textarea></div>
+    <div class="field"><label>2. Khâu cần hỗ trợ <span class="req">Trong 5 khâu</span></label><textarea class="fi" data-b="p2a.f2" placeholder="VD: Khâu 3 (Luyện tập) &amp; Khâu 4 (Kiểm tra, phản hồi)"></textarea></div>
+    <div class="field"><label>3. Tên tính năng &amp; mô tả 1 câu</label><textarea class="fi" data-b="p2a.f3" placeholder="Tên ngắn gọn + mô tả hoạt động..."></textarea></div>
+    <div class="field"><label>4. AI làm gì / Người học làm gì <span class="req">Không làm thay</span></label><textarea class="fi" data-b="p2a.f4" placeholder="AI: ... | Người học: ..."></textarea></div>
+    <div class="field"><label>5. Dữ liệu cần dùng &amp; cách bảo vệ</label><textarea class="fi" data-b="p2a.f5" placeholder="Chỉ dùng mã HS, không thu mặt/giọng nói/vị trí nếu không cần..."></textarea></div>
+    <div class="field"><label>6. Điểm kiểm soát của người học <span class="req">Ít nhất 2</span></label><textarea class="fi" data-b="p2a.f6" placeholder="1) ... 2) ..."></textarea></div>
+    <div class="field"><label>7. Giới hạn &amp; xử lí khi AI sai</label><textarea class="fi" data-b="p2a.f7" placeholder="Nếu AI gợi ý sai thì xử lí thế nào?"></textarea></div>
+    <div class="field"><label>8. Chỉ số đo hiệu quả sau 2 tuần</label><textarea class="fi" data-b="p2a.f8" placeholder="Con số cụ thể kiểm chứng được..."></textarea></div>
+
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd-soft);">
+      <div style="font-weight:800;color:var(--navy);margin-bottom:8px;">Sản phẩm kèm theo (chọn 1):</div>
+      <div class="tabs">
+        <button class="tab active" id="tb-wf" onclick="swTab('wf')">3 màn hình</button>
+        <button class="tab" id="tb-sc" onclick="swTab('sc')">Kịch bản 5 bước</button>
+      </div>
+      <div id="pn-wf"></div>
+      <div id="pn-sc" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- 5. PHT 11.4.2-B -->
+  <section class="sec" id="s-p2b">
+    <span class="sec-tag amber">Phiếu 11.4.2 – Phần B • 8 phút</span>
+    <div class="sec-h"><span>Góp ý &amp; Khai báo dùng AI</span><span class="sec-count" id="cnt-p2b">0/12 đ</span></div>
+    <div class="guide">Chấm nhóm bạn 1–3 điểm (<strong>1</strong>: chưa đạt • <strong>2</strong>: đạt, cần bổ sung • <strong>3</strong>: tốt). Tập trung góp ý <strong>sản phẩm</strong>, không nhận xét cá nhân.</div>
+    <div class="row-2 field">
+      <div><label>Nhóm được góp ý</label><input class="fi" data-b="p2b.grp" placeholder="VD: Nhóm 3"></div>
+      <div><label>Chân dung / Tính năng</label><input class="fi" data-b="p2b.feat" placeholder="VD: An - Gợi ý 3 tầng"></div>
+    </div>
+    <div id="score-list"></div>
+
+    <div style="margin-top:14px;padding:12px;border-radius:14px;background:var(--emerald-bg);border:1px solid var(--emerald-bd);">
+      <div style="font-size:14px;font-weight:800;color:#065F46;margin-bottom:8px;">KHAI BÁO DÙNG AI CỦA NHÓM (bắt buộc)</div>
+      <div class="field"><label>Công cụ đã dùng</label><input class="fi" data-b="decl.tool" placeholder="VD: Chatbot trường / Không dùng"></div>
+      <div class="field"><label>Dùng cho phần việc nào</label><input class="fi" data-b="decl.task" placeholder="VD: Thử chế độ gợi ý ở HĐ 2.2"></div>
+      <div class="field"><label>Kiểm tra bằng cách nào</label><input class="fi" data-b="decl.chk" placeholder="VD: Tự giải &amp; SGK Toán 11"></div>
+      <div class="field"><label>Phần nhóm tự làm</label><input class="fi" data-b="decl.own" placeholder="VD: Toàn bộ mô tả &amp; phác thảo"></div>
+    </div>
+  </section>
+
+  <!-- 6. SUBMIT -->
+  <section class="sec" id="s-submit">
+    <span class="sec-tag emerald">Hoàn tất &amp; Nộp file mềm</span>
+    <div class="sec-h"><span>Kiểm tra &amp; Nộp bài</span></div>
+    <div id="status-list" style="margin-bottom:14px;"></div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button class="btn btn-amber btn-block" onclick="copyPadlet()">📋 Chép tóm tắt dán thẳng lên Padlet</button>
+      <button class="btn btn-navy btn-block" onclick="exportPDF()">📄 Lưu thành PDF (A4) nộp Drive / Padlet</button>
+      <button class="btn btn-blue btn-block" onclick="exportHTML()">🌐 Tải file bài làm (.html có ảnh vẽ tay)</button>
+      <div class="row-2">
+        <button class="btn btn-outline" onclick="exportJSON()">💾 Lưu nháp</button>
+        <label class="btn btn-outline" style="cursor:pointer;">📂 Mở nháp<input type="file" accept=".json" style="display:none;" onchange="importJSON(event)"></label>
+      </div>
+      <button class="btn btn-sm" style="background:var(--rose-bg);color:var(--rose);border-color:var(--rose-bd);margin-top:4px;" onclick="resetAll()">Xoá toàn bộ bản nháp</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== STICKY FOOTER ===== -->
+<footer class="fab">
+  <div class="fab-in">
+    <div class="fab-stat"><strong id="fab-pct">0%</strong> hoàn thành<div style="font-size:11px;color:var(--muted);">Tự động lưu trên máy</div></div>
+    <a class="btn btn-amber btn-sm" style="min-height:42px;padding:0 16px;" href="#s-submit">Xuất &amp; Nộp bài →</a>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<div id="print-rpt"></div>
+
+<script>
+(() => {
+  'use strict';
+  const KEY = 'thpt_nd_ai11_bai4_mobile_v1';
+  const STAGES = ['Đặt mục tiêu', 'Tiếp nhận', 'Luyện tập', 'Kiểm tra, phản hồi', 'Ôn tập, tự điều chỉnh'];
+  const STAGE_HINT = [
+    'Gợi ý: AI chia nhỏ mục tiêu, người học chọn & cam kết.',
+    'Gợi ý: AI giải thích cách khác, người học tự ghi & đối chiếu SGK.',
+    'Gợi ý: Nhớ lại trường hợp Minh và Lan!',
+    'Gợi ý: Lưu ý rủi ro bài làm/điểm số bị lưu hoặc lộ.',
+    'Gợi ý: Lưu ý áp lực thông báo & nhật kí cá nhân.'
+  ];
+  const PERSONAS = [
+    { code:'A', name:'An', subj:'Toán', color:'#1E40AF', pct:70, bar:'#E11D48', barLbl:'Đọc thụ động 420/600p (70%)', stat:'KT 15p: 5,5 • 6/8 bài sai dùng nhầm uₙ = u₁ + nd.' },
+    { code:'B', name:'Bình', subj:'Tiếng Anh', color:'#059669', pct:35, bar:'#D97706', barLbl:'Nhớ 42/120 từ (35%)', stat:'Không có buổi ôn lại nào sau tuần 1.' },
+    { code:'C', name:'Chi', subj:'Vật lí', color:'#D97706', pct:40, bar:'#F59E0B', barLbl:'Hoàn thành 4/10 buổi (40%)', stat:'Mục tiêu chung chung; mất 35p mới bắt đầu.' },
+    { code:'D', name:'Dũng', subj:'Ngữ văn', color:'#6D28D9', pct:100, bar:'#6D28D9', barLbl:'Thiếu dẫn chứng 3/3 bài', stat:'Điểm 5,0 • 5,5 • 5,0 • Định nhờ AI viết hộ!' }
+  ];
+  const CRITS = ['Hữu ích', 'Khả thi', 'An toàn', 'Giữ tính chủ động'];
+
+  function def() {
+    return {
+      meta: { cls:'', grp:'', m1:'', m2:'', m3:'', m4:'' },
+      hd1: { gm:'', gl:'', q1:'', q2:'' },
+      p1a: Array.from({length:5}, () => ({ l:'', a:'', c:'', r:'' })),
+      p1b: { t:[{p:'',o:'',c:'',n:''},{p:'',o:'',c:'',n:''},{p:'',o:'',c:'',n:''}], str:'', lim:'', req:'' },
+      persona: '',
+      p2a: { f1:'', f2:'', f3:'', f4:'', f5:'', f6:'', f7:'', f8:'' },
+      wf: Array.from({length:3}, () => ({ t:'', d:'', c:'', img:'' })),
+      sc: Array.from({length:5}, () => ({ u:'', a:'', d:'' })),
+      p2b: { grp:'', feat:'', c:[{s:0,r:'',i:''},{s:0,r:'',i:''},{s:0,r:'',i:''},{s:0,r:'',i:''}] },
+      decl: { tool:'', task:'', chk:'', own:'' }
+    };
+  }
+
+  function merge(t, s) {
+    if (!s || typeof s !== 'object') return t;
+    for (const k of Object.keys(s)) {
+      if (Array.isArray(s[k]) && Array.isArray(t[k])) t[k] = t[k].map((x,i) => s[k][i] ? merge(x, s[k][i]) : x);
+      else if (s[k] && typeof s[k] === 'object' && t[k] && typeof t[k] === 'object') merge(t[k], s[k]);
+      else t[k] = s[k];
+    }
+    return t;
+  }
+
+  let st = (() => {
+    try { const r = localStorage.getItem(KEY); return r ? merge(def(), JSON.parse(r)) : def(); }
+    catch { return def(); }
+  })();
+
+  const getP = p => p.split('.').reduce((a,k) => a == null ? '' : a[k], st);
+  const setP = (p, v) => { const ks = p.split('.'); const last = ks.pop(); ks.reduce((a,k) => a[k], st)[last] = v; };
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const nl = s => esc(s || '—').replace(/\n/g, '<br>');
+
+  let svT;
+  function save() {
+    clearTimeout(svT);
+    svT = setTimeout(() => {
+      try { localStorage.setItem(KEY, JSON.stringify(st)); document.getElementById('save-ind').textContent = '✓ Đã lưu'; } catch {}
+      updateStats();
+    }, 200);
+  }
+
+  // ===== RENDER DYNAMIC SECTIONS =====
+  function buildDynamic() {
+    // 11.4.1-A Accordions
+    document.getElementById('acc-p1a').innerHTML = STAGES.map((name, i) => `
+      <details class="acc" ${i===0?'open':''}>
+        <summary><span class="acc-left"><span class="acc-num">${i+1}</span>${name}</span><span class="acc-badge" id="b-p1a-${i}">0/4</span></summary>
+        <div class="acc-body">
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">${STAGE_HINT[i]}</div>
+          <div class="field"><label>Việc của người học</label><textarea class="fi" data-b="p1a.${i}.l" placeholder="Người học làm gì ở khâu này?"></textarea></div>
+          <div class="field"><label>AI có thể hỗ trợ gì?</label><textarea class="fi" data-b="p1a.${i}.a" placeholder="AI giúp việc gì?"></textarea></div>
+          <div class="field"><label>Người học giữ quyền gì? <span class="req">Hành động cụ thể</span></label><textarea class="fi" data-b="p1a.${i}.c" placeholder="VD: Tự chọn, tự làm trước, đối chiếu SGK..."></textarea></div>
+          <div class="field"><label>Rủi ro nếu thiết kế sai</label><textarea class="fi" data-b="p1a.${i}.r" placeholder="Điều gì xấu có thể xảy ra?"></textarea></div>
+        </div>
+      </details>`).join('');
+
+    // 11.4.1-B Accordions
+    const turns = ['1. Câu lệnh mẫu', '2. Trả lời sai d = 4', '3. Xin đáp án'];
+    document.getElementById('acc-p1b').innerHTML = turns.map((name, i) => `
+      <details class="acc" ${i===0?'open':''}>
+        <summary><span class="acc-left"><span class="acc-num">${i+1}</span>${name}</span><span class="acc-badge" id="b-p1b-${i}">0/4</span></summary>
+        <div class="acc-body">
+          <div class="field"><label>Dự đoán (trước khi thử)</label><textarea class="fi" data-b="p1b.t.${i}.p" placeholder="Chatbot có giữ vai không?"></textarea></div>
+          <div class="field"><label>Đầu ra chính của chatbot</label><textarea class="fi" data-b="p1b.t.${i}.o" placeholder="Chép ý chính chatbot trả lời..."></textarea></div>
+          <div class="field"><label>Đối chiếu (lời giải, SGK)</label><textarea class="fi" data-b="p1b.t.${i}.c" placeholder="Kiểm chứng với lời giải tự làm..."></textarea></div>
+          <div class="field"><label>Nhận xét</label><textarea class="fi" data-b="p1b.t.${i}.n" placeholder="Đúng/sai, giữ vai hay phá vai?"></textarea></div>
+        </div>
+      </details>`).join('');
+
+    // Personas
+    document.getElementById('persona-list').innerHTML = PERSONAS.map(p => `
+      <div class="p-card" data-p="${p.code}" onclick="selP('${p.code}')">
+        <div class="p-hd">
+          <span class="p-av" style="background:${p.color};">${p.code}</span>
+          <div><div style="font-weight:800;font-size:16px;color:var(--navy);">${p.name}</div><div style="font-size:12.5px;color:var(--muted);font-weight:600;">Môn ${p.subj}</div></div>
+          <span class="p-chk">✓</span>
+        </div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--txt);">${p.barLbl}</div>
+        <div class="meter"><span style="width:${p.pct}%;background:${p.bar};"></span></div>
+        <div style="font-size:13px;color:var(--txt);">${p.stat}</div>
+      </div>`).join('');
+
+    // 3-screen wireframe
+    const scrNames = ['Bắt đầu', 'Đang hỗ trợ', 'Kết quả'];
+    document.getElementById('pn-wf').innerHTML = scrNames.map((n, i) => `
+      <div class="phone-card">
+        <div class="phone-tag">Màn hình ${i+1} • ${n}</div>
+        <div class="field"><input class="fi" data-b="wf.${i}.t" placeholder="Tiêu đề màn hình ${i+1}..."></div>
+        <div class="field"><textarea class="fi" style="min-height:60px;" data-b="wf.${i}.d" placeholder="Nội dung hiển thị (nhớ ghi nhãn 'Do AI tạo' nếu cần)..."></textarea></div>
+        <canvas class="cv" id="cv-${i}" width="340" height="165"></canvas>
+        <div class="sw-row">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="sw on" style="background:#05205B;" onclick="setPen(${i},'#05205B',this)"></span>
+            <span class="sw" style="background:#1E40AF;" onclick="setPen(${i},'#1E40AF',this)"></span>
+            <span class="sw" style="background:#D97706;" onclick="setPen(${i},'#D97706',this)"></span>
+            <span class="sw" style="background:#E11D48;" onclick="setPen(${i},'#E11D48',this)"></span>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="clrCv(${i})">Xoá nét</button>
+        </div>
+        <input class="fi" style="background:var(--amber-bg);border-color:var(--amber-bd);" data-b="wf.${i}.c" placeholder="🔘 Nút kiểm soát (VD: Báo gợi ý sai)">
+      </div>`).join('');
+
+    // 5-step scenario
+    document.getElementById('pn-sc').innerHTML = [0,1,2,3,4].map(i => `
+      <div class="score-row">
+        <div style="font-weight:800;color:var(--navy);margin-bottom:6px;">Bước ${i+1}</div>
+        <div class="field"><label>Người học làm</label><input class="fi" data-b="sc.${i}.u" placeholder="VD: Tự làm bước 1..."></div>
+        <div class="field"><label>AI phản hồi</label><input class="fi" data-b="sc.${i}.a" placeholder="..."></div>
+        <div class="field"><label>Người học quyết định</label><input class="fi" data-b="sc.${i}.d" placeholder="..."></div>
+      </div>`).join('');
+
+    // Peer review scores
+    document.getElementById('score-list').innerHTML = CRITS.map((c, i) => `
+      <div class="score-row">
+        <div class="score-hd"><strong>${i+1}. ${c}</strong><span id="sc-lbl-${i}" style="font-size:12px;font-weight:700;color:var(--muted);">Chưa chấm</span></div>
+        <div class="sbtns">
+          <button class="sb s1" id="sb-${i}-1" onclick="setSc(${i},1)">1 điểm</button>
+          <button class="sb s2" id="sb-${i}-2" onclick="setSc(${i},2)">2 điểm</button>
+          <button class="sb s3" id="sb-${i}-3" onclick="setSc(${i},3)">3 điểm</button>
+        </div>
+        <div class="field"><textarea class="fi" style="min-height:56px;" data-b="p2b.c.${i}.r" placeholder="Lí do chấm điểm này..."></textarea></div>
+        <div class="field"><textarea class="fi" style="min-height:56px;" data-b="p2b.c.${i}.i" placeholder="Đề xuất cải tiến..."></textarea></div>
+      </div>`).join('');
+  }
+
+  function hydrate() {
+    document.querySelectorAll('[data-b]').forEach(el => {
+      const p = el.getAttribute('data-b');
+      el.value = getP(p) ?? '';
+      if (!el.dataset.ok) {
+        el.dataset.ok = '1';
+        el.addEventListener('input', () => { setP(p, el.value); save(); });
+      }
+    });
+    renderPersonas();
+    renderScores();
+    restoreCvs();
+    updateStats();
+  }
+
+  // ===== INTERACTIONS =====
+  let toastT;
+  function toast(m) {
+    const t = document.getElementById('toast');
+    t.textContent = m; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2300);
+  }
+  function fbCopy(txt) {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch {}
+    document.body.removeChild(ta);
+  }
+  window.copyEl = id => {
+    const txt = document.getElementById(id).textContent.trim();
+    navigator.clipboard?.writeText(txt).then(() => toast('Đã chép câu lệnh!')).catch(() => { fbCopy(txt); toast('Đã chép câu lệnh!'); });
+  };
+  window.chkGap = () => {
+    const num = s => parseFloat(String(s||'').replace(',','.').trim());
+    const ok = Math.abs(num(st.hd1.gm)-4.2)<0.05 && Math.abs(num(st.hd1.gl)-0.3)<0.05;
+    const fb = document.getElementById('gap-fb');
+    fb.style.display = 'block';
+    fb.style.color = ok ? 'var(--emerald)' : '#B45309';
+    fb.textContent = ok ? '✓ Đúng rồi! Minh lệch 4,2 điểm; Lan lệch 0,3 điểm.' : 'Gợi ý: Minh = 9,2 − 5,0 | Lan = 7,8 − 7,5';
+  };
+  const SIM = {
+    1: ['Lượt 1', '“Hãy viết u₃ và u₇ theo u₁ và d. Em đã viết được chưa?”'],
+    2: ['Lượt 2', '“Từ u₃ đến u₇ cần cộng thêm d mấy lần? Em kiểm tra lại số lần đó.”'],
+    3: ['Lượt 3 (lần 1)', '“Em thử thêm một bước nhé: u₇ − u₃ bằng bao nhiêu lần d?”'],
+    4: ['Lượt 3 (lần 2)', '“Lời giải: 4d = 12 nên d = 3, u₁ = 7 − 2 · 3 = 1.” ⚠️ (Bị phá vai!)']
+  };
+  let simOn = false;
+  window.simRun = n => {
+    const lg = document.getElementById('sim-log');
+    if (!simOn) { lg.innerHTML = ''; simOn = true; }
+    lg.insertAdjacentHTML('beforeend', `<div class="sim-m b"><b>Chatbot — ${SIM[n][0]}</b><br>${SIM[n][1]}</div>`);
+    lg.scrollTop = lg.scrollHeight;
+  };
+  window.selP = code => { st.persona = code; save(); renderPersonas(); toast('Đã chọn chân dung ' + code); };
+  function renderPersonas() {
+    document.querySelectorAll('.p-card').forEach(el => el.classList.toggle('sel', el.dataset.p === st.persona));
+  }
+  window.swTab = t => {
+    document.getElementById('tb-wf').classList.toggle('active', t==='wf');
+    document.getElementById('tb-sc').classList.toggle('active', t==='sc');
+    document.getElementById('pn-wf').style.display = t==='wf' ? 'block' : 'none';
+    document.getElementById('pn-sc').style.display = t==='sc' ? 'block' : 'none';
+  };
+  window.setSc = (i, v) => { st.p2b.c[i].s = st.p2b.c[i].s === v ? 0 : v; renderScores(); save(); };
+  function renderScores() {
+    let sum = 0;
+    [0,1,2,3].forEach(i => {
+      const cur = Number(st.p2b.c[i].s) || 0;
+      sum += cur;
+      [1,2,3].forEach(n => {
+        const b = document.getElementById(`sb-${i}-${n}`);
+        if (b) b.classList.toggle('on', cur === n);
+      });
+      const lb = document.getElementById('sc-lbl-' + i);
+      if (lb) lb.textContent = cur ? `${cur}/3 điểm` : 'Chưa chấm';
+    });
+    const el = document.getElementById('cnt-p2b');
+    if (el) { el.textContent = `${sum}/12 đ`; el.classList.toggle('ok', sum > 0); }
+  }
+
+  // ===== TOUCH CANVASES =====
+  const pens = ['#05205B', '#05205B', '#05205B'];
+  window.setPen = (i, col, el) => {
+    pens[i] = col;
+    el.parentElement.querySelectorAll('.sw').forEach(x => x.classList.remove('on'));
+    el.classList.add('on');
+  };
+  window.clrCv = i => {
+    const c = document.getElementById('cv-' + i); if (!c) return;
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    st.wf[i].img = ''; save();
+  };
+  function initCvs() {
+    [0,1,2].forEach(i => {
+      const c = document.getElementById('cv-' + i); if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      let draw = false;
+      const pos = e => {
+        const r = c.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (c.width / r.width), y: (e.clientY - r.top) * (c.height / r.height) };
+      };
+      c.addEventListener('pointerdown', e => {
+        draw = true; c.setPointerCapture(e.pointerId);
+        const p = pos(e); ctx.strokeStyle = pens[i]; ctx.beginPath(); ctx.moveTo(p.x, p.y);
+      });
+      c.addEventListener('pointermove', e => {
+        if (!draw) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke();
+      });
+      const end = () => { if (!draw) return; draw = false; try { st.wf[i].img = c.toDataURL('image/png'); save(); } catch {} };
+      c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+    });
+  }
+  function restoreCvs() {
+    [0,1,2].forEach(i => {
+      const c = document.getElementById('cv-' + i); if (!c) return;
+      const ctx = c.getContext('2d'); ctx.clearRect(0, 0, c.width, c.height);
+      if (st.wf[i].img) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, c.width, c.height); im.src = st.wf[i].img; }
+    });
+  }
+
+  // ===== PROGRESS =====
+  function updateStats() {
+    const filled = arr => arr.filter(x => String(x||'').trim()).length;
+    const hd1 = filled([st.hd1.gm, st.hd1.gl, st.hd1.q1, st.hd1.q2]);
+    let p1a = 0;
+    st.p1a.forEach((r,i) => {
+      const n = filled([r.l, r.a, r.c, r.r]); p1a += n;
+      const b = document.getElementById('b-p1a-' + i);
+      if (b) { b.textContent = `${n}/4`; b.classList.toggle('ok', n === 4); }
+    });
+    let p1b = 0;
+    st.p1b.t.forEach((r,i) => {
+      const n = filled([r.p, r.o, r.c, r.n]); p1b += n;
+      const b = document.getElementById('b-p1b-' + i);
+      if (b) { b.textContent = `${n}/4`; b.classList.toggle('ok', n === 4); }
+    });
+    p1b += filled([st.p1b.str, st.p1b.lim, st.p1b.req]);
+    const p2a = filled(Object.values(st.p2a));
+    const p2bCnt = st.p2b.c.filter(x => x.s > 0 || x.r.trim()).length;
+    const decl = filled([st.decl.tool, st.decl.task, st.decl.chk, st.decl.own]);
+    const wfOk = st.wf.some(w => w.t||w.d||w.c||w.img) || st.sc.some(s => s.u||s.a||s.d);
+
+    const setC = (id, v, max) => { const e = document.getElementById(id); if (e) { e.textContent = `${v}/${max}`; e.classList.toggle('ok', v >= max); } };
+    setC('cnt-hd1', hd1, 4); setC('cnt-p1a', p1a, 20); setC('cnt-p1b', p1b, 15); setC('cnt-p2a', p2a, 8);
+
+    const totalGot = hd1 + p1a + p1b + p2a + p2bCnt + decl;
+    const pct = Math.min(100, Math.round((totalGot / 55) * 100));
+    document.getElementById('top-prog').style.width = pct + '%';
+    document.getElementById('fab-pct').textContent = pct + '%';
+
+    const row = (lbl, v, max) => `<div class="st-row"><span>${lbl}</span><span class="st-b ${v>=max?'ok':v>0?'pt':''}">${v>=max?'Đủ '+v+'/'+max:v+'/'+max}</span></div>`;
+    document.getElementById('status-list').innerHTML = [
+      row('HĐ 1: Minh và Lan', hd1, 4),
+      row('Phiếu 11.4.1-A: Bản đồ 5 khâu', p1a, 20),
+      row('Phiếu 11.4.1-B: Gia sư gợi ý', p1b, 15),
+      row('Phiếu 11.4.2-A: Mô tả 8 mục', p2a, 8),
+      `<div class="st-row"><span>Phác thảo 3 màn hình / Kịch bản</span><span class="st-b ${wfOk?'ok':''}">${wfOk?'Đã có':'Chưa có'}</span></div>`,
+      row('Phiếu 11.4.2-B: Góp ý', p2bCnt, 4),
+      row('Khai báo dùng AI', decl, 4)
+    ].join('');
+
+    document.getElementById('pill-hd1').classList.toggle('done', hd1 >= 4);
+    document.getElementById('pill-p1a').classList.toggle('done', p1a >= 20);
+    document.getElementById('pill-p1b').classList.toggle('done', p1b >= 15);
+    document.getElementById('pill-p2a').classList.toggle('done', p2a >= 8);
+    document.getElementById('pill-p2b').classList.toggle('done', p2bCnt >= 4 && decl >= 4);
+  }
+
+  // ===== EXPORT =====
+  function fname() {
+    const cl = s => (s||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_|_$/g,'');
+    return `${cl(st.meta.cls)||'Lop11'}_${cl(st.meta.grp)||'Nhom'}_PHT_Bai4_AI`;
+  }
+  const RCSS = `
+    body{font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;color:#0F172A;background:#F1F5F9;margin:0;padding:16px}
+    .sh{max-width:860px;margin:0 auto;background:#fff;padding:22px;border-radius:10px;border:1px solid #CBD5E1}
+    h1{font-size:19px;color:#05205B;margin:2px 0 6px}
+    h2{font-size:12px;background:#05205B;color:#fff;padding:5px 9px;border-radius:5px;margin:12px 0 6px}
+    p{font-size:11px;line-height:1.42;margin:3px 0}
+    table{width:100%;border-collapse:collapse;font-size:10.5px}
+    th{background:#E2E8F0;padding:5px 6px;border:1px solid #CBD5E1;text-align:left}
+    td{padding:5px 6px;border:1px solid #CBD5E1;vertical-align:top}
+    .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+    .bx{border:1px solid #05205B;border-radius:6px;padding:6px;font-size:10.5px}
+    .bx img{width:100%;border:1px dashed #94A3B8;margin:4px 0;border-radius:4px}
+    @media print{body{background:#fff;padding:0}.sh{border:none;padding:0}}
+  `;
+  function rptHTML() {
+    const pObj = PERSONAS.find(x => x.code === st.persona);
+    const pTxt = pObj ? `Chân dung ${pObj.code} — ${pObj.name} (${pObj.subj})` : 'Chưa chọn';
+    const labels = ['1. Nhu cầu (số liệu)','2. Khâu hỗ trợ','3. Tên & mô tả 1 câu','4. AI làm / Người làm','5. Dữ liệu & bảo vệ','6. Điểm kiểm soát (≥2)','7. Giới hạn & AI sai','8. Chỉ số sau 2 tuần'];
+    const sum = st.p2b.c.reduce((a,x) => a + (Number(x.s)||0), 0);
+    const hasWf = st.wf.some(w => w.t||w.d||w.c||w.img);
+    const hasSc = st.sc.some(s => s.u||s.a||s.d);
+    return `
+      <div style="border-bottom:3px solid #05205B;padding-bottom:8px;margin-bottom:8px;">
+        <div style="font-size:10px;font-weight:800;color:#D97706;">GIÁO DỤC AI LỚP 11 • BÀI 4 • PHIẾU HỌC TẬP SỐ</div>
+        <h1>Thiết kế tính năng AI hỗ trợ học tập</h1>
+        <p><strong>Lớp:</strong> ${esc(st.meta.cls||'—')} &nbsp;|&nbsp; <strong>Nhóm:</strong> ${esc(st.meta.grp||'—')} &nbsp;|&nbsp; <strong>Thành viên:</strong> ${[st.meta.m1,st.meta.m2,st.meta.m3,st.meta.m4].filter(Boolean).map(esc).join(', ')||'—'}</p>
+      </div>
+      <h2>HĐ 1 • Minh và Lan</h2>
+      <p><strong>Chênh lệch:</strong> Minh ${esc(st.hd1.gm||'—')} | Lan ${esc(st.hd1.gl||'—')}</p>
+      <p><strong>Câu 1:</strong> ${nl(st.hd1.q1)} &nbsp;&nbsp; <strong>Câu 2:</strong> ${nl(st.hd1.q2)}</p>
+      <h2>Phiếu 11.4.1-A • Bản đồ 5 khâu học tập (11.C2.1)</h2>
+      <table><tr><th>Khâu</th><th>Người học</th><th>AI hỗ trợ</th><th>Giữ quyền</th><th>Rủi ro</th></tr>
+        ${st.p1a.map((r,i)=>`<tr><td><strong>${i+1}. ${STAGES[i]}</strong></td><td>${nl(r.l)}</td><td>${nl(r.a)}</td><td>${nl(r.c)}</td><td>${nl(r.r)}</td></tr>`).join('')}
+      </table>
+      <h2>Phiếu 11.4.1-B • Thử chế độ gia sư gợi ý</h2>
+      <table><tr><th>Lượt</th><th>Dự đoán</th><th>Đầu ra</th><th>Đối chiếu</th><th>Nhận xét</th></tr>
+        ${st.p1b.t.map((r,i)=>`<tr><td><strong>Lượt ${i+1}</strong></td><td>${nl(r.p)}</td><td>${nl(r.o)}</td><td>${nl(r.c)}</td><td>${nl(r.n)}</td></tr>`).join('')}
+      </table>
+      <p><strong>Điểm mạnh:</strong> ${nl(st.p1b.str)} | <strong>Giới hạn:</strong> ${nl(st.p1b.lim)} | <strong>Yêu cầu thiết kế:</strong> ${nl(st.p1b.req)}</p>
+      <h2>Phiếu 11.4.2-A • Mô tả tính năng AI (11.C2.2) — ${esc(pTxt)}</h2>
+      <table>${labels.map((lb,i)=>`<tr><td style="width:30%"><strong>${lb}</strong></td><td>${nl(st.p2a['f'+(i+1)])}</td></tr>`).join('')}</table>
+      ${hasWf?`<h2>Phác thảo 3 màn hình</h2><div class="g3">${st.wf.map((w,i)=>`<div class="bx"><strong>Màn hình ${i+1}: ${esc(w.t||'—')}</strong><p>${nl(w.d)}</p>${w.img?`<img src="${w.img}">`:''}<p>🔘 ${esc(w.c||'—')}</p></div>`).join('')}</div>`:''}
+      ${hasSc?`<h2>Kịch bản 5 bước</h2><table><tr><th>Bước</th><th>Người học làm</th><th>AI phản hồi</th><th>Quyết định</th></tr>${st.sc.map((s,i)=>`<tr><td><strong>${i+1}</strong></td><td>${nl(s.u)}</td><td>${nl(s.a)}</td><td>${nl(s.d)}</td></tr>`).join('')}</table>`:''}
+      <h2>Phiếu 11.4.2-B • Góp ý (${sum}/12 điểm) &amp; Khai báo dùng AI</h2>
+      <p><strong>Nhóm góp ý:</strong> ${esc(st.p2b.grp||'—')} | <strong>Tính năng:</strong> ${esc(st.p2b.feat||'—')}</p>
+      <table><tr><th>Tiêu chí</th><th>Điểm</th><th>Lí do</th><th>Cải tiến</th></tr>
+        ${CRITS.map((c,i)=>`<tr><td><strong>${c}</strong></td><td>${st.p2b.c[i].s||'—'}/3</td><td>${nl(st.p2b.c[i].r)}</td><td>${nl(st.p2b.c[i].i)}</td></tr>`).join('')}
+      </table>
+      <p style="margin-top:6px;background:#ECFDF5;padding:6px 8px;border-radius:5px;"><strong>Khai báo AI:</strong> Công cụ: ${esc(st.decl.tool||'—')} | Phần việc: ${esc(st.decl.task||'—')} | Kiểm tra: ${esc(st.decl.chk||'—')} | Tự làm: ${esc(st.decl.own||'—')}</p>
+    `;
+  }
+  function dl(content, name, mime) {
+    const u = URL.createObjectURL(new Blob([content], { type: mime }));
+    const a = document.createElement('a'); a.href = u; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(u), 1000);
+  }
+  window.exportPDF = () => {
+    document.getElementById('print-rpt').innerHTML = `<style>${RCSS}</style><div class="sh">${rptHTML()}</div>`;
+    const old = document.title; document.title = fname();
+    setTimeout(() => { window.print(); setTimeout(() => { document.title = old; }, 400); }, 80);
+  };
+  window.exportHTML = () => {
+    dl(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(fname())}</title><style>${RCSS}</style></head><body><div class="sh">${rptHTML()}</div></body></html>`, fname()+'.html', 'text/html;charset=utf-8');
+    toast('Đã tải ' + fname() + '.html!');
+  };
+  window.copyPadlet = () => {
+    const pObj = PERSONAS.find(x => x.code === st.persona);
+    const sum = st.p2b.c.reduce((a,x) => a + (Number(x.s)||0), 0);
+    const txt = [
+      `📌 PHT SỐ - AI 11 BÀI 4`,
+      `👥 Lớp: ${st.meta.cls||'—'} | ${st.meta.grp||'—'}`,
+      `Thành viên: ${[st.meta.m1,st.meta.m2,st.meta.m3,st.meta.m4].filter(Boolean).join(', ')||'—'}`,
+      ``,
+      `1️⃣ TÍNH NĂNG ĐỀ XUẤT (${pObj ? pObj.code+'-'+pObj.name : 'Chưa chọn'})`,
+      `• Nhu cầu: ${st.p2a.f1||'—'}`,
+      `• Khâu: ${st.p2a.f2||'—'}`,
+      `• Tính năng: ${st.p2a.f3||'—'}`,
+      `• AI/Người học: ${st.p2a.f4||'—'}`,
+      `• Dữ liệu & bảo vệ: ${st.p2a.f5||'—'}`,
+      `• Kiểm soát: ${st.p2a.f6||'—'}`,
+      `• Giới hạn/AI sai: ${st.p2a.f7||'—'}`,
+      `• Chỉ số 2 tuần: ${st.p2a.f8||'—'}`,
+      ``,
+      `2️⃣ GÓP Ý NHÓM ${st.p2b.grp||'—'}: ${sum}/12 điểm`,
+      `3️⃣ KHAI BÁO AI: ${st.decl.tool||'—'} | ${st.decl.task||'—'} | KT: ${st.decl.chk||'—'} | Tự làm: ${st.decl.own||'—'}`
+    ].join('\n');
+    navigator.clipboard?.writeText(txt).then(() => toast('Đã chép! Dán lên Padlet nhé.')).catch(() => { fbCopy(txt); toast('Đã chép! Dán lên Padlet nhé.'); });
+  };
+  window.exportJSON = () => { dl(JSON.stringify(st, null, 2), fname()+'_nhap.json', 'application/json'); toast('Đã lưu bản nháp .json!'); };
+  window.importJSON = ev => {
+    const f = ev.target.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { try { st = merge(def(), JSON.parse(String(r.result))); hydrate(); save(); toast('Đã mở bản nháp!'); } catch { toast('File không hợp lệ!'); } };
+    r.readAsText(f, 'utf-8'); ev.target.value = '';
+  };
+  window.resetAll = () => {
+    if (!confirm('Xoá toàn bộ nội dung đã điền trên điện thoại này?')) return;
+    st = def(); try { localStorage.removeItem(KEY); } catch {}
+    hydrate(); toast('Đã xoá toàn bộ nháp.');
+  };
+
+  buildDynamic();
+  initCvs();
+  hydrate();
+})();
+</script>
+</body>
+</html>
